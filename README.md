@@ -1,26 +1,26 @@
 # GestionGuide
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+ce projet a generé en utilisant [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
 
 ## Development server
 
-To start a local development server, run:
+Pour demarrer le serveur de developpement local, faire:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Une fois que le serveur est lancé, ouvre le naviguateur et acceder à `http://localhost:4200/`. l'application se lancera automatiquement meme si vous modifier le code source.
 
 ## Code scaffolding
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Angular CLI inclut des outils puissants de génération de code.. Pour generer un composant faites:
 
 ```bash
 ng generate component component-name
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Pour une liste complete des shema disponible (comme les `components`, `directives`, ou `pipes`), faites:
 
 ```bash
 ng generate --help
@@ -28,17 +28,17 @@ ng generate --help
 
 ## Building
 
-To build the project run:
+Pour construire le projet executez:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+cela compilera le projet et stockera les fichiers de compilation dans le dossier `dist/` . Par defaut, la compilation en production ameliore la performance et la vitesse.
 
 ## Running unit tests
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Pour executer des tests unaires tests avec  [Vitest](https://vitest.dev/), executer la commnade suivante :
 
 ```bash
 ng test
@@ -46,14 +46,14 @@ ng test
 
 ## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+pour les test de bout en bout, executer:
 
 ```bash
 ng e2e
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Angular CLI n’inclut pas, par défaut, de framework de tests de bout en bout.. Vous pouvez en choisir un en fonction de vos besoin.
 
 ## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Pour plus d’informations sur l’utilisation de l’Angular CLI, notamment des références détaillées sur les commandes, visiter le [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
