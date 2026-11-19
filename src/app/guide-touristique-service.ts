@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {of} from 'rxjs';
+import {of} from 'rxjs'; //bibliotheque utiliser par angular pour les observables
 import { GuideTouristique } from './models/guide-touristique';
 
 @Injectable({
@@ -20,9 +20,14 @@ export class GuideTouristiqueService {
         }
     ]
 
+    //methode getAll
     getAll() {
         return of(this.guides)
     }
-
+    
+    //methode d'acces pour trouver un identifiant
+    getById(id: number){
+        return of(this.guides.find((g) => g.id === id));
+    }
     
 }
