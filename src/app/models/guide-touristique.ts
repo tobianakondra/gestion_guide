@@ -5,5 +5,7 @@ export interface GuideTouristique {
     region: string;
     langues: string[];
     specialites: string;
-    actif: boolean;
+    actif: 'actif' | 'inactif';
+    email: string;
+    note: number;
 }
