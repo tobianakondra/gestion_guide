@@ -29,5 +29,11 @@ export class GuideTouristiqueService {
     getById(id: number){
         return of(this.guides.find((g) => g.id === id));
     }
+
+    //methode add
+    add(guide: GuideTouristique){
+        this.guides.push(guide);
+        return of(guide);
+    }
     
 }
