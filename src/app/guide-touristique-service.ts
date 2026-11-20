@@ -36,4 +36,12 @@ export class GuideTouristiqueService {
         return of(guide);
     }
     
+    //methode update
+    update(id: number,  guideModifie: GuideTouristique){
+        const i = this.guides.findIndex((g) => g.id === id);
+        if(i !== -1){
+            this.guides[i] = {...guideModifie, id};
+        }
+        return of(this.guides)
+    }
 }
