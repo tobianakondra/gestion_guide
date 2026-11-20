@@ -49,7 +49,6 @@ export class GuideTouristiqueService {
     delete(id: number){
         const i = this.guides.findIndex((g) => g.id = id);
         this.guides = this.guides.filter(item => item.id !== i);
-        console.log(guides)
         return of(this.guides)
     }
 }
