@@ -1,59 +1,65 @@
 # GestionGuide
 
-ce projet a generé en utilisant [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+Application front-end Angular pour gérer des fiches fictives de guides touristiques du Sénégal. Le projet est réalisé avec des composants standalone.
 
-## Development server
+## Prérequis
 
-Pour demarrer le serveur de developpement local, faire:
+- Node.js et npm
+- Git (pour cloner le dépôt)
 
-```bash
-ng serve
-```
-
-Une fois que le serveur est lancé, ouvre le naviguateur et acceder à `http://localhost:4200/`. l'application se lancera automatiquement meme si vous modifier le code source.
-
-## Code scaffolding
-
-Angular CLI inclut des outils puissants de génération de code.. Pour generer un composant faites:
+## Installation et lancement
 
 ```bash
-ng generate component component-name
+git clone <url-du-depot>
+cd gestion_guide
+npm install
+npm start
 ```
 
-Pour une liste complete des shema disponible (comme les `components`, `directives`, ou `pipes`), faites:
+L’application de développement est disponible à l’adresse `http://localhost:4200/`.
+
+Pour créer le build de production :
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
+## Fonctionnalités
 
-Pour construire le projet executez:
+- Six fiches de démonstration fictives, stockées en mémoire.
+- Service de gestion avec lecture, ajout, modification et suppression des guides.
+- Formulaire réactif d’ajout et de modification, avec validations des champs, de l’adresse e-mail et du téléphone.
+- Saisie des langues séparées par des virgules ; elles sont enregistrées sous forme de tableau.
+- Interface du formulaire responsive, stylée avec Tailwind CSS.
 
-```bash
-ng build
-```
+La liste des guides, sa recherche et ses filtres sont prévus dans le périmètre du projet et seront intégrés avec le composant correspondant.
 
-cela compilera le projet et stockera les fichiers de compilation dans le dossier `dist/` . Par defaut, la compilation en production ameliore la performance et la vitesse.
+## Organisation du code
 
-## Running unit tests
+- `src/main.ts` démarre l’application Angular et lui transmet sa configuration.
+- `src/app/app.ts` est le composant racine.
+- `src/app/app.routes.ts` déclare les routes de l’application.
+- `src/app/models/guide-touristique.ts` définit la structure d’une fiche de guide.
+- `src/app/guide-touristique-service.ts` contient les données de démonstration et les opérations CRUD en mémoire.
+- `src/app/guide-form-component/` contient le formulaire d’ajout et de modification.
+- `angular.json` configure les commandes et la compilation Angular.
+- `package.json` déclare les dépendances et les commandes npm du projet.
 
-Pour executer des tests unaires tests avec  [Vitest](https://vitest.dev/), executer la commnade suivante :
+## Bibliothèques utilisées
 
-```bash
-ng test
-```
+- Angular et Angular Router pour l’application et la navigation.
+- Angular Reactive Forms pour le formulaire et ses validations.
+- RxJS pour exposer les données du service sous forme d’`Observable`.
+- Tailwind CSS pour les styles de l’interface.
 
-## Running end-to-end tests
+## Limites et évolutions possibles
 
-pour les test de bout en bout, executer:
+- Les fiches sont conservées uniquement en mémoire : elles sont réinitialisées au rechargement de la page.
+- L’application n’a pas encore de serveur, de base de données ni d’authentification.
+- Les données sont fictives et le service ne traite pas encore les erreurs réseau.
 
-```bash
-ng e2e
-```
+Une évolution possible consiste à créer une API REST avec une base de données. Le service Angular pourrait alors utiliser `HttpClient` pour charger, créer, modifier et supprimer les fiches à distance. Cela permettrait de conserver les données entre les sessions et de partager les mêmes fiches entre plusieurs utilisateurs.
 
-Angular CLI n’inclut pas, par défaut, de framework de tests de bout en bout.. Vous pouvez en choisir un en fonction de vos besoin.
+## Données de démonstration et confidentialité
 
-## Additional Resources
-
-Pour plus d’informations sur l’utilisation de l’Angular CLI, notamment des références détaillées sur les commandes, visiter le [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Les noms, coordonnées et adresses électroniques du jeu de démonstration sont fictifs. Aucune donnée personnelle réelle ni aucun secret ne doit être ajouté au dépôt.
