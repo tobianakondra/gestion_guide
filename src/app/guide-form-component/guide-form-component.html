@@ -6,6 +6,17 @@
     <p class="mt-2 text-slate-600">Renseignez les informations du guide touristique.</p>
   </header>
 
+  @if (successMessage) {
+    <p class="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800" role="status" aria-live="polite">
+      {{ successMessage }}
+    </p>
+  }
+  @if (errorMessage) {
+    <p class="mb-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800" role="alert">
+      {{ errorMessage }}
+    </p>
+  }
+
   <form [formGroup]="guideForm" (ngSubmit)="onSubmit()" novalidate>
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
       <div class="space-y-1.5">
@@ -110,7 +121,7 @@
 
     <div class="mt-8 flex flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:justify-end">
       <button type="button" class="rounded-lg border border-slate-300 px-5 py-2.5 font-medium text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2" (click)="cancel()">Annuler</button>
-      <button type="submit" class="rounded-lg bg-teal-700 px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2">
+      <button type="submit" [disabled]="isEditMode && !isGuideLoaded" class="rounded-lg bg-teal-700 px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
         {{ isEditMode ? 'Enregistrer les modifications' : 'Ajouter le guide' }}
       </button>
     </div>
