@@ -44,4 +44,12 @@ export class GuideTouristiqueService {
         }
         return of(this.guides)
     }
+    
+    //methode delete
+    delete(id: number){
+        const i = this.guides.findIndex((g) => g.id = id);
+        this.guides = this.guides.filter(item => item.id !== i);
+        console.log(guides)
+        return of(this.guides)
+    }
 }
