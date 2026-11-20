@@ -36,7 +36,17 @@ Après `npm start`, ouvrir `http://localhost:4200/guides/new`, essayer d’envoy
 - Saisie des langues séparées par des virgules ; elles sont enregistrées sous forme de tableau.
 - Interface du formulaire responsive, stylée avec Tailwind CSS.
 
-La liste des guides, sa recherche et ses filtres sont prévus dans le périmètre du projet et seront intégrés avec le composant correspondant.
+La route de la liste existe, mais son affichage, sa recherche et ses filtres restent à compléter dans le composant correspondant.
+
+## Routes de l’application
+
+| URL | Comportement |
+| --- | --- |
+| `/` | Redirige vers `/guides`. |
+| `/guides` | Affiche le point d’entrée de la liste des guides ; son contenu est encore provisoire. |
+| `/guides/new` | Affiche le formulaire pour ajouter un guide. |
+| `/guides/:id/edit` | Affiche le formulaire prérempli pour modifier le guide dont l’identifiant est indiqué dans l’URL, par exemple `/guides/1/edit`. |
+| Toute autre URL | Affiche la page « Page introuvable ». |
 
 ## Organisation du code
 
