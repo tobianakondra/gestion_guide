@@ -24,6 +24,10 @@ Pour créer le build de production :
 npm run build
 ```
 
+## Vérification manuelle
+
+Après `npm start`, ouvrir `http://localhost:4200/guides/new`, essayer d’envoyer le formulaire vide puis le remplir avec des données valides. Une fiche de démonstration peut être modifiée à l’adresse `http://localhost:4200/guides/1/edit`. Les données étant en mémoire, les changements sont réinitialisés au rechargement de la page.
+
 ## Fonctionnalités
 
 - Six fiches de démonstration fictives, stockées en mémoire.
