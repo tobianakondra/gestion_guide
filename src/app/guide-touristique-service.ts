@@ -1,115 +1,113 @@
 import { Injectable } from '@angular/core';
-import {of} from 'rxjs'; //bibliotheque utiliser par angular pour les observables
+import { Observable, of } from 'rxjs';
 import { GuideTouristique } from './models/guide-touristique';
 
-@Injectable({
-    providedIn: 'root' //demande a angular de fournir une instance partages du service dans toute l'application 
-})
+@Injectable({ providedIn: 'root' })
 export class GuideTouristiqueService {
-    private guides: GuideTouristique[] = [
-        {
-            id: 1,
-            prenom: "Awa",
-            nom: "Diop",
-            telephone: "778567456",
-            region: "Dakar",
-            langues: ['français', 'wolof'],
-            specialites: 'Patrimoine historique',
-            statut: "actif",
-            email: "awa@gmail.com",
-            note: 4.5,
-        },
-        {
-            id: 2,
-            prenom: "Moussa",
-            nom: "Sarr",
-            region: "Saint-Louis",
-            telephone: "784356578",
-            langues: ['français', 'wolof','Anglais'],
-            specialites: 'Architecture et histoire coloniale',
-            statut: "actif",
-            email: "moussa@gmail.com",
-            note: 4.2,
-        },
-        {
-            id: 3,
-            prenom: 'Fatou',
-            nom: 'Ndiaye',
-            email: 'fatou.ndiaye@example.com',
-            telephone: '770000003',
-            region: 'Thiès',
-            langues: ['Français', 'Wolof'],
-            specialites: 'Artisanat et marchés locaux',
-            note: 4.2,
-            statut: 'actif',
-        }, 
+  private guides: GuideTouristique[] = [
     {
-         id: 4,
-        prenom: 'Ibrahima',
-        nom: 'Ba',
-        email: 'ibrahima.ba@example.com',
-        telephone: '770000004',
-        region: 'Ziguinchor',
-        langues: ['Français', 'Wolof', 'Diola'],
-        specialites: 'Écotourisme et mangroves',
-        note: 4.7,
-        statut: 'actif'
+      id: 1,
+      prenom: 'Awa',
+      nom: 'Diop',
+      email: 'awa.diop@example.com',
+      telephone: '778567456',
+      region: 'Dakar',
+      langues: ['Français', 'Wolof'],
+      specialites: 'Patrimoine historique',
+      note: 4.5,
+      statut: 'actif',
     },
     {
-        id: 5,
-        prenom: 'Mariama',
-        nom: 'Fall',
-        email: 'mariama.fall@example.com',
-        telephone: '770000005',
-        region: 'Kaolack',
-        langues: ['Français', 'Wolof', 'Pulaar'],
-        specialites: 'Culture et traditions du Saloum',
-        note: 3.9,
-        statut: 'inactif',
-    }, 
+      id: 2,
+      prenom: 'Moussa',
+      nom: 'Sarr',
+      email: 'moussa.sarr@example.com',
+      telephone: '784356578',
+      region: 'Saint-Louis',
+      langues: ['Français', 'Wolof', 'Anglais'],
+      specialites: 'Architecture et histoire coloniale',
+      note: 4.2,
+      statut: 'actif',
+    },
     {
-        id: 6,
-        prenom: 'Ousmane',
-        nom: 'Kane',
-        email: 'ousmane.kane@example.com',
-        telephone: '770000006',
-        region: 'Tambacounda',
-        langues: ['Français', 'Wolof', 'Anglais'],
-        specialites: 'Parcs naturels et observation de la faune',
-        note: 4.6,
-        statut: 'actif',
-    },   
-    ]
+      id: 3,
+      prenom: 'Fatou',
+      nom: 'Ndiaye',
+      email: 'fatou.ndiaye@example.com',
+      telephone: '770000003',
+      region: 'Thiès',
+      langues: ['Français', 'Wolof'],
+      specialites: 'Artisanat et marchés locaux',
+      note: 4.2,
+      statut: 'actif',
+    },
+    {
+      id: 4,
+      prenom: 'Ibrahima',
+      nom: 'Ba',
+      email: 'ibrahima.ba@example.com',
+      telephone: '770000004',
+      region: 'Ziguinchor',
+      langues: ['Français', 'Wolof', 'Diola'],
+      specialites: 'Écotourisme et mangroves',
+      note: 4.7,
+      statut: 'actif',
+    },
+    {
+      id: 5,
+      prenom: 'Mariama',
+      nom: 'Fall',
+      email: 'mariama.fall@example.com',
+      telephone: '770000005',
+      region: 'Kaolack',
+      langues: ['Français', 'Wolof', 'Pulaar'],
+      specialites: 'Culture et traditions du Saloum',
+      note: 3.9,
+      statut: 'inactif',
+    },
+    {
+      id: 6,
+      prenom: 'Ousmane',
+      nom: 'Kane',
+      email: 'ousmane.kane@example.com',
+      telephone: '770000006',
+      region: 'Tambacounda',
+      langues: ['Français', 'Wolof', 'Anglais'],
+      specialites: 'Parcs naturels et observation de la faune',
+      note: 4.6,
+      statut: 'actif',
+    },
+  ];
 
-    //methode getAll
-    getAll() {
-        return of(this.guides)
-    }
-    
-    //methode d'acces pour trouver un identifiant
-    getById(id: number){
-        return of(this.guides.find((g) => g.id === id));
+  getAll(): Observable<GuideTouristique[]> {
+    return of(this.guides);
+  }
+
+  getById(id: number): Observable<GuideTouristique | undefined> {
+    return of(this.guides.find((guide) => guide.id === id));
+  }
+
+  add(guide: GuideTouristique): Observable<GuideTouristique> {
+    this.guides.push(guide);
+    return of(guide);
+  }
+
+  update(
+    id: number,
+    guideModifie: GuideTouristique,
+  ): Observable<GuideTouristique | undefined> {
+    const index = this.guides.findIndex((guide) => guide.id === id);
+
+    if (index === -1) {
+      return of(undefined);
     }
 
-    //methode add
-    add(guide: GuideTouristique){
-        this.guides.push(guide);
-        return of(guide);
-    }
-    
-    //methode update
-    update(id: number,  guideModifie: GuideTouristique){
-        const i = this.guides.findIndex((g) => g.id === id);
-        if(i !== -1){
-            this.guides[i] = {...guideModifie, id};
-        }
-        return of(this.guides)
-    }
-    
-    //methode delete
-    delete(id: number){
-        const i = this.guides.findIndex((g) => g.id = id);
-        this.guides = this.guides.filter(item => item.id !== i);
-        return of(this.guides)
-    }
+    this.guides[index] = { ...guideModifie, id };
+    return of(this.guides[index]);
+  }
+
+  delete(id: number): Observable<GuideTouristique[]> {
+    this.guides = this.guides.filter((guide) => guide.id !== id);
+    return of(this.guides);
+  }
 }
