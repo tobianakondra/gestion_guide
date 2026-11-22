@@ -1,3 +1,68 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #0f172a;
+    background-color: #f8fafc;
+  }
+
+  /* Accessibilité : focus toujours visible au clavier */
+  :focus-visible {
+    outline: 3px solid #0d9488;
+    outline-offset: 2px;
+  }
+
+  /* Accessibilité : cibles tactiles assez grandes */
+  button,
+  a[role='button'],
+  select,
+  input:not([type='checkbox']):not([type='radio']) {
+    min-height: 44px;
+  }
+
+  /* Les tableaux larges défilent au lieu de déborder de la page */
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* Responsive : petits écrans (téléphone) */
+@media (max-width: 640px) {
+  header nav ul {
+    width: 100%;
+  }
+
+  header nav ul li {
+    flex: 1;
+  }
+
+  header nav ul li a {
+    display: block;
+    text-align: center;
+  }
+}
+
+/* Responsive : grands écrans */
+@media (min-width: 1024px) {
+  body {
+    font-size: 1.05rem;
+  }
+}
+
+/* Accessibilité : respecte la préférence « réduire les animations » */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
