@@ -1,1 +1,31 @@
+<header class="bg-teal-800 text-white shadow">
+  <nav aria-label="Navigation principale"
+       class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+    <a routerLink="/guides"
+       class="rounded text-lg font-bold focus:outline-none focus:ring-2 focus:ring-white">
+      Guides du Sénégal
+    </a>
+    <ul class="flex gap-2">
+      <li>
+        <a routerLink="/guides"
+           routerLinkActive="bg-teal-950"
+           ariaCurrentWhenActive="page"
+           [routerLinkActiveOptions]="{ exact: true }"
+           class="rounded-lg px-4 py-2 font-semibold hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-white">
+          Répertoire
+        </a>
+      </li>
+      <li>
+        <a routerLink="/guides/new"
+           routerLinkActive="bg-teal-950"
+           ariaCurrentWhenActive="page"
+           [routerLinkActiveOptions]="{ exact: true }"
+           class="rounded-lg px-4 py-2 font-semibold hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-white">
+          Ajouter un guide
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
 <router-outlet></router-outlet>
