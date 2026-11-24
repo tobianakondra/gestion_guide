@@ -26,10 +26,13 @@ export class GuideListComponent implements OnInit {
 
   get guidesFiltres(): GuideTouristique[] {
   const q = this.recherche.trim().toLocaleLowerCase('fr');
-  return this.guides.filter((g) =>
-    `${g.prenom} ${g.nom} ${g.specialites}`
+  return this.guides.filter((g) =>{
+    const correspondRegion = this.region === "toutes" || g.region === this.region;
+    const correspondstatut = this.statut === 'tous' || g.statut === this.statut;
+    const correspondRecherche = `${g.prenom} ${g.nom} ${g.specialites}`
       .toLocaleLowerCase('fr')
-      .includes(q)
-  );
+      .includes(q);
+    return correspondRecherche && correspondRegion && correspondstatut;
+  });
 }
 }

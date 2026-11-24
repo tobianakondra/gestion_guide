@@ -14,7 +14,7 @@
           <!-- ajoute les autres, copie-les depuis le formulaire de Richard -->
         </select>
 
-        <select id="statut" [(ngModel)]="statut" aria-label="Filtrer par statut"
+        <select id="statut" [(ngModel)]="statut" aria-label="Filtrer pt px-ar statut"
           class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20">
           <option value="tous">Tous les statuts</option>
           <option value="actif">Actif</option>
@@ -23,8 +23,13 @@
       </div>
       <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         @for (guide of guidesFiltres; track guide.id) {
-          <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <h2 class="text-lg font-semibold text-slate-900">{{ guide.prenom }} {{ guide.nom }}</h2>
+          <article class="rounded-xl border border-slate-300 bg-teal-50 p-4 shadow-sm">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-rose-200 font-semibold text-amber-800" aria-hidden="true">
+                {{ guide.prenom[0] }}{{ guide.nom[0] }}
+              </span>
+              <h2 class="text-lg font-semibold text-amber-900">{{ guide.prenom }} {{ guide.nom }}</h2>
+            </div>    
             <p class="text-sm text-slate-600">Région : {{ guide.region }}</p>
             <p class="text-sm text-slate-600">Langues : {{ guide.langues.join(', ') }}</p>
             <p class="text-sm text-slate-600">Spécialités : {{ guide.specialites }}</p>
