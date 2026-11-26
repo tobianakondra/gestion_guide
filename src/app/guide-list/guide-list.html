@@ -33,25 +33,54 @@
           <option value="inactif">Inactif</option>
         </select>
       </div>
-      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        @for (guide of guidesFiltres; track guide.id) {
-          <article class="rounded-xl border border-slate-300 bg-teal-50 p-4 shadow-sm">
-            <div class="flex items-center gap-3">
-              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-rose-200 font-semibold text-amber-800" aria-hidden="true">
-                {{ guide.prenom[0] }}{{ guide.nom[0] }}
-              </span>
-              <h2 class="text-lg font-semibold text-amber-900">{{ guide.prenom }} {{ guide.nom }}</h2>
-            </div>    
-            <p class="text-sm text-slate-600">Région : {{ guide.region }}</p>
-            <p class="text-sm text-slate-600">Langues : {{ guide.langues.join(', ') }}</p>
-            <p class="text-sm text-slate-600">Spécialités : {{ guide.specialites }}</p>
-            <p class="text-sm text-slate-600">Note : {{ guide.note }}</p>
-            <p class="text-sm text-slate-600">Statut : {{ guide.statut }}</p>
-          </article>
-        } @empty {
-          <p class="text-slate-600 sm:col-span-2 lg:col-span-3">
-            Aucun guide ne correspond à votre recherche.
-          </p>
+            <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        @if (guides.length === 0) {
+          <div class="rounded-xl border border-dashed border-slate-300 p-8 text-center sm:col-span-2 lg:col-span-3">
+            <p class="text-slate-600">Aucun guide enregistré pour le moment.</p>
+            <a routerLink="/guides/new"
+               class="mt-4 inline-flex rounded-lg bg-teal-700 px-5 py-2.5 font-semibold text-white hover:bg-teal-800">
+              Ajouter un guide
+            </a>
+          </div>
+        } @else {
+          @for (guide of guidesFiltres; track guide.id) {
+            <article class="rounded-xl border border-slate-300 bg-teal-50 p-4 shadow-sm">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-rose-200 font-semibold text-amber-800" aria-hidden="true">
+                  {{ guide.prenom[0] }}{{ guide.nom[0] }}
+                </span>
+                <h2 class="text-lg font-semibold text-amber-900">{{ guide.prenom }} {{ guide.nom }}</h2>
+              </div>
+              <p class="text-sm text-slate-600">Région : {{ guide.region }}</p>
+              <p class="text-sm text-slate-600">Langues : {{ guide.langues.join(', ') }}</p>
+              <p class="text-sm text-slate-600">Spécialités : {{ guide.specialites }}</p>
+              <p class="text-sm text-slate-600">Note : {{ guide.note | number: '1.1-1' }} / 5</p>
+              <p class="mt-2">
+                <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold"
+                      [class.bg-green-100]="guide.statut === 'actif'"
+                      [class.text-green-800]="guide.statut === 'actif'"
+                      [class.bg-slate-200]="guide.statut === 'inactif'"
+                      [class.text-slate-700]="guide.statut === 'inactif'">
+                  {{ guide.statut === 'actif' ? 'Actif' : 'Inactif' }}
+                </span>
+              </p>
+              <div class="mt-4 flex gap-2">
+                <a [routerLink]="['/guides', guide.id, 'edit']"
+                   class="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">
+                  Modifier
+                </a>
+                <button type="button" (click)="supprimer(guide)"
+                        [attr.aria-label]="'Supprimer ' + guide.prenom + ' ' + guide.nom"
+                        class="rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800">
+                  Supprimer
+                </button>
+              </div>
+            </article>
+          } @empty {
+            <p class="text-slate-600 sm:col-span-2 lg:col-span-3">
+              Aucun guide ne correspond à votre recherche.
+            </p>
+          }
         }
       </div>
   </section>
