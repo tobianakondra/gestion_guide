@@ -1,5 +1,4 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { MessageService } from '../messages/message.service';
 import {
   FormControl,
   FormGroup,
@@ -9,6 +8,7 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { GuideTouristiqueService } from '../guide-touristique-service';
 import { GuideTouristique } from '../models/guide-touristique';
+import { MessageService } from '../messages/message.service';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -106,6 +106,7 @@ export class GuideFormComponent implements OnInit {
           return;
         }
         this.messages.success('Les modifications ont été enregistrées.');
+        this.router.navigateByUrl('/guides');
       });
       return;
     }
@@ -114,7 +115,7 @@ export class GuideFormComponent implements OnInit {
       const nextId = Math.max(0, ...guides.map((guide) => guide.id)) + 1;
       this.guideService.add(this.createGuide(nextId)).subscribe(() => {
         this.messages.success('Le guide a été ajouté avec succès.');
-        this.guideForm.reset({ statut: 'actif' });
+        this.router.navigateByUrl('/guides');
       });
     });
   }
