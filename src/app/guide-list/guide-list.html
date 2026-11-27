@@ -1,87 +1,113 @@
-<main class="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:px-8">
-  <section class="mx-auto max-w-5xl rounded-2xl bg-white p-8 shadow ring-1 ring-slate-200">
-    <h1 class="text-3xl font-bold text-slate-900">Répertoire des guides touristiques</h1>
-      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <input type="search" id="recherche" [(ngModel)]="recherche"
-          aria-label="Rechercher un guide" placeholder="Rechercher un guide..."
-          class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20" />
-
-        <select id="region" [(ngModel)]="region" aria-label="Filtrer par région"
-          class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20">
-          <option value="toutes">Toutes les régions</option>
-          <option value="Dakar">Dakar</option>
-          <option value="Thiès">Thiès</option>
-          <option value="Diourbel">Diourbel</option>
-          <option value="Fatick">Fatick</option>
-          <option value="Kaffrine">Kaffrine</option>
-          <option value="Kaolack">Kaolack</option>
-          <option value="Kédougou">Kédougou</option>
-          <option value="Kolda">Kolda</option>
-          <option value="Louga">Louga</option>
-          <option value="Matam">Matam</option>
-          <option value="Saint-Louis">Saint-Louis</option>
-          <option value="Sédhiou">Sédhiou</option>
-          <option value="Tambacounda">Tambacounda</option>
-          <option value="Thiès">Thiès</option>
-          <option value="Ziguinchor">Ziguinchor</option>
-        </select>
-
-        <select id="statut" [(ngModel)]="statut" aria-label="Filtrer pt px-ar statut"
-          class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20">
-          <option value="tous">Tous les statuts</option>
-          <option value="actif">Actif</option>
-          <option value="inactif">Inactif</option>
-        </select>
+<main class="min-h-screen px-4 py-10 sm:px-6 lg:px-8">
+  <section class="mx-auto max-w-6xl rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-8">
+    <header class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-bold text-white">Guides du Sénégal.</h1>
+        <p class="mt-2 text-slate-400">Répertoire des guides — Trouvez le guide idéal pour découvrir le Sénégal.</p>
       </div>
-            <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        @if (guides.length === 0) {
-          <div class="rounded-xl border border-dashed border-slate-300 p-8 text-center sm:col-span-2 lg:col-span-3">
-            <p class="text-slate-600">Aucun guide enregistré pour le moment.</p>
-            <a routerLink="/guides/new"
-               class="mt-4 inline-flex rounded-lg bg-teal-700 px-5 py-2.5 font-semibold text-white hover:bg-teal-800">
-              Ajouter un guide
-            </a>
-          </div>
-        } @else {
-          @for (guide of guidesFiltres; track guide.id) {
-            <article class="rounded-xl border border-slate-300 bg-teal-50 p-4 shadow-sm">
-              <div class="flex items-center gap-3">
-                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-rose-200 font-semibold text-amber-800" aria-hidden="true">
-                  {{ guide.prenom[0] }}{{ guide.nom[0] }}
-                </span>
-                <h2 class="text-lg font-semibold text-amber-900">{{ guide.prenom }} {{ guide.nom }}</h2>
+      <a routerLink="/guides/new"
+         class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 font-semibold text-black transition hover:bg-slate-200">
+        <span aria-hidden="true">＋</span> Ajouter un guide
+      </a>
+    </header>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <input type="search" id="recherche" [(ngModel)]="recherche"
+        aria-label="Rechercher un guide" placeholder="Rechercher un guide..."
+        class="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-slate-100 shadow-sm outline-none backdrop-blur transition placeholder:text-slate-500 focus:border-white/50 focus:ring-2 focus:ring-white/20" />
+
+      <select id="region" [(ngModel)]="region" aria-label="Filtrer par région"
+        class="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-slate-100 shadow-sm outline-none backdrop-blur transition focus:border-white/50 focus:ring-2 focus:ring-white/20">
+        <option value="toutes">Toutes les régions</option>
+        <option value="Dakar">Dakar</option>
+        <option value="Thiès">Thiès</option>
+        <option value="Diourbel">Diourbel</option>
+        <option value="Fatick">Fatick</option>
+        <option value="Kaffrine">Kaffrine</option>
+        <option value="Kaolack">Kaolack</option>
+        <option value="Kédougou">Kédougou</option>
+        <option value="Kolda">Kolda</option>
+        <option value="Louga">Louga</option>
+        <option value="Matam">Matam</option>
+        <option value="Saint-Louis">Saint-Louis</option>
+        <option value="Sédhiou">Sédhiou</option>
+        <option value="Tambacounda">Tambacounda</option>
+        <option value="Thiès">Thiès</option>
+        <option value="Ziguinchor">Ziguinchor</option>
+      </select>
+
+      <select id="statut" [(ngModel)]="statut" aria-label="Filtrer par statut"
+        class="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-slate-100 shadow-sm outline-none backdrop-blur transition focus:border-white/50 focus:ring-2 focus:ring-white/20">
+        <option value="tous">Tous les statuts</option>
+        <option value="actif">Actif</option>
+        <option value="inactif">Inactif</option>
+      </select>
+    </div>
+
+    <p class="mt-8 text-sm font-medium uppercase tracking-wider text-slate-400">
+      {{ guidesFiltres.length }} guide{{ guidesFiltres.length > 1 ? 's' : '' }} trouvé{{ guidesFiltres.length > 1 ? 's' : '' }}
+    </p>
+
+    <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      @if (guides.length === 0) {
+        <div class="rounded-2xl border border-dashed border-white/15 p-8 text-center sm:col-span-2 lg:col-span-3">
+          <p class="text-slate-400">Aucun guide enregistré pour le moment.</p>
+          <a routerLink="/guides/new"
+             class="mt-4 inline-flex rounded-xl bg-white px-5 py-2.5 font-semibold text-black transition hover:bg-slate-200">
+            Ajouter un guide
+          </a>
+        </div>
+      } @else {
+        @for (guide of guidesFiltres; track guide.id) {
+          <article class="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-lg shadow-black/30 backdrop-blur-sm transition hover:border-white/30 hover:bg-white/[0.07]">
+            <div class="flex items-center gap-3">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e8e9ef] text-sm font-black text-black" aria-hidden="true">
+                {{ guide.prenom[0] }}{{ guide.nom[0] }}
+              </span>
+              <div class="min-w-0">
+                <h2 class="truncate text-lg font-semibold text-white">{{ guide.prenom }} {{ guide.nom }}</h2>
+                <p class="text-xs text-slate-500">{{ guide.region }}</p>
               </div>
-              <p class="text-sm text-slate-600">Région : {{ guide.region }}</p>
-              <p class="text-sm text-slate-600">Langues : {{ guide.langues.join(', ') }}</p>
-              <p class="text-sm text-slate-600">Spécialités : {{ guide.specialites }}</p>
-              <p class="text-sm text-slate-600">Note : {{ guide.note | number: '1.1-1' }} / 5</p>
-              <p class="mt-2">
-                <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold"
-                      [class.bg-green-100]="guide.statut === 'actif'"
-                      [class.text-green-800]="guide.statut === 'actif'"
-                      [class.bg-slate-200]="guide.statut === 'inactif'"
-                      [class.text-slate-700]="guide.statut === 'inactif'">
-                  {{ guide.statut === 'actif' ? 'Actif' : 'Inactif' }}
-                </span>
-              </p>
-              <div class="mt-4 flex gap-2">
+              <span class="ml-auto inline-flex shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold"
+                    [class.bg-white/10]="guide.statut === 'actif'"
+                    [class.text-slate-200]="guide.statut === 'actif'"
+                    [class.ring-1]="true"
+                    [class.ring-white/20]="guide.statut === 'actif'"
+                    [class.bg-white/10]="guide.statut === 'inactif'"
+                    [class.text-slate-400]="guide.statut === 'inactif'"
+                    [class.ring-white/15]="guide.statut === 'inactif'">
+                {{ guide.statut === 'actif' ? 'Actif' : 'Inactif' }}
+              </span>
+            </div>
+
+            <div class="mt-3 space-y-1 text-sm text-slate-400">
+              <p class="truncate">{{ guide.specialites }}</p>
+              <p class="truncate">{{ guide.langues.join(' • ') }}</p>
+            </div>
+
+            <div class="mt-auto flex items-center justify-between gap-3 pt-4">
+              <span class="flex items-center gap-1 text-sm font-semibold text-[#ebb25f]">
+                <span aria-hidden="true">★</span> {{ guide.note | number: '1.1-1' }}<span class="font-normal text-slate-500">/5</span>
+              </span>
+              <div class="flex items-center gap-4">
                 <a [routerLink]="['/guides', guide.id, 'edit']"
-                   class="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">
+                   class="text-sm font-semibold text-slate-200 transition hover:text-white">
                   Modifier
                 </a>
                 <button type="button" (click)="supprimer(guide)"
                         [attr.aria-label]="'Supprimer ' + guide.prenom + ' ' + guide.nom"
-                        class="rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800">
+                        class="text-sm font-semibold text-[#f75d59] transition hover:text-red-400">
                   Supprimer
                 </button>
               </div>
-            </article>
-          } @empty {
-            <p class="text-slate-600 sm:col-span-2 lg:col-span-3">
-              Aucun guide ne correspond à votre recherche.
-            </p>
-          }
+            </div>
+          </article>
+        } @empty {
+          <p class="text-slate-400 sm:col-span-2 lg:col-span-3">
+            Aucun guide ne correspond à votre recherche.
+          </p>
         }
-      </div>
+      }
+    </div>
   </section>
 </main>

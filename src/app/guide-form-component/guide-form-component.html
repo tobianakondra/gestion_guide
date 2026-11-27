@@ -1,18 +1,18 @@
-<main class="min-h-screen bg-slate-50 px-4 py-10 text-slate-800 sm:px-6 lg:px-8">
-  <section class="mx-auto max-w-4xl rounded-2xl bg-white p-6 shadow-lg ring-1 ring-slate-200 sm:p-10">
-  <header class="mb-8 border-b border-slate-200 pb-6">
-    <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-teal-700">Répertoire des guides du Sénégal</p>
-    <h1 class="text-3xl font-bold tracking-tight text-slate-900">{{ isEditMode ? 'Modifier un guide' : 'Ajouter un guide' }}</h1>
-    <p class="mt-2 text-slate-600">Renseignez les informations du guide touristique.</p>
+<main class="min-h-screen px-4 py-10 text-slate-200 sm:px-6 lg:px-8">
+  <section class="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-10">
+  <header class="mb-8 border-b border-white/10 pb-6">
+    <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-slate-400">Répertoire des guides du Sénégal</p>
+    <h1 class="text-3xl font-bold tracking-tight text-white">{{ isEditMode ? 'Modifier un guide' : 'Ajouter un guide' }}</h1>
+    <p class="mt-2 text-slate-400">Renseignez les informations du guide touristique.</p>
   </header>
 
   @if (successMessage) {
-    <p class="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800" role="status" aria-live="polite">
+    <p class="mb-6 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-medium text-slate-200" role="status" aria-live="polite">
       {{ successMessage }}
     </p>
   }
   @if (errorMessage) {
-    <p class="mb-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800" role="alert">
+    <p class="mb-6 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-300" role="alert">
       {{ errorMessage }}
     </p>
   }
@@ -20,40 +20,40 @@
   <form [formGroup]="guideForm" (ngSubmit)="onSubmit()" novalidate>
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
       <div class="space-y-1.5">
-        <label class="block text-sm font-medium text-slate-700" for="prenom">Prénom <span class="text-rose-600" aria-hidden="true">*</span></label>
-        <input class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20" id="prenom" type="text" formControlName="prenom" autocomplete="given-name" required />
+        <label class="block text-sm font-medium text-slate-300" for="prenom">Prénom <span class="text-rose-400" aria-hidden="true">*</span></label>
+        <input class="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-slate-100 shadow-sm outline-none backdrop-blur transition placeholder:text-slate-500 focus:border-white/50 focus:ring-2 focus:ring-white/20" id="prenom" type="text" formControlName="prenom" autocomplete="given-name" required />
         @if (guideForm.get('prenom')?.touched && guideForm.get('prenom')?.invalid) {
-          <small class="block text-sm text-rose-700" id="prenom-error">Le prénom est obligatoire (au moins 2 caractères).</small>
+          <small class="block text-sm text-rose-400" id="prenom-error">Le prénom est obligatoire (au moins 2 caractères).</small>
         }
       </div>
 
       <div class="space-y-1.5">
-        <label class="block text-sm font-medium text-slate-700" for="nom">Nom <span class="text-rose-600" aria-hidden="true">*</span></label>
-        <input class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20" id="nom" type="text" formControlName="nom" autocomplete="family-name" required />
+        <label class="block text-sm font-medium text-slate-300" for="nom">Nom <span class="text-rose-400" aria-hidden="true">*</span></label>
+        <input class="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-slate-100 shadow-sm outline-none backdrop-blur transition placeholder:text-slate-500 focus:border-white/50 focus:ring-2 focus:ring-white/20" id="nom" type="text" formControlName="nom" autocomplete="family-name" required />
         @if (guideForm.get('nom')?.touched && guideForm.get('nom')?.invalid) {
-          <small class="block text-sm text-rose-700" id="nom-error">Le nom est obligatoire (au moins 2 caractères).</small>
+          <small class="block text-sm text-rose-400" id="nom-error">Le nom est obligatoire (au moins 2 caractères).</small>
         }
       </div>
 
       <div class="space-y-1.5">
-        <label class="block text-sm font-medium text-slate-700" for="email">Adresse e-mail <span class="text-rose-600" aria-hidden="true">*</span></label>
-        <input class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20" id="email" type="email" formControlName="email" autocomplete="email" required />
+        <label class="block text-sm font-medium text-slate-300" for="email">Adresse e-mail <span class="text-rose-400" aria-hidden="true">*</span></label>
+        <input class="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-slate-100 shadow-sm outline-none backdrop-blur transition placeholder:text-slate-500 focus:border-white/50 focus:ring-2 focus:ring-white/20" id="email" type="email" formControlName="email" autocomplete="email" required />
         @if (guideForm.get('email')?.touched && guideForm.get('email')?.invalid) {
-          <small class="block text-sm text-rose-700" id="email-error">Saisissez une adresse e-mail valide.</small>
+          <small class="block text-sm text-rose-400" id="email-error">Saisissez une adresse e-mail valide.</small>
         }
       </div>
 
       <div class="space-y-1.5">
-        <label class="block text-sm font-medium text-slate-700" for="telephone">Téléphone <span class="text-rose-600" aria-hidden="true">*</span></label>
-        <input class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20" id="telephone" type="tel" formControlName="telephone" autocomplete="tel" required />
+        <label class="block text-sm font-medium text-slate-300" for="telephone">Téléphone <span class="text-rose-400" aria-hidden="true">*</span></label>
+        <input class="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-slate-100 shadow-sm outline-none backdrop-blur transition placeholder:text-slate-500 focus:border-white/50 focus:ring-2 focus:ring-white/20" id="telephone" type="tel" formControlName="telephone" autocomplete="tel" required />
         @if (guideForm.get('telephone')?.touched && guideForm.get('telephone')?.invalid) {
-          <small class="block text-sm text-rose-700" id="telephone-error">Saisissez un numéro de téléphone valide.</small>
+          <small class="block text-sm text-rose-400" id="telephone-error">Saisissez un numéro de téléphone valide.</small>
         }
       </div>
 
       <div class="space-y-1.5">
-        <label class="block text-sm font-medium text-slate-700" for="region">Région <span class="text-rose-600" aria-hidden="true">*</span></label>
-        <select class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20" id="region" formControlName="region" required>
+        <label class="block text-sm font-medium text-slate-300" for="region">Région <span class="text-rose-400" aria-hidden="true">*</span></label>
+        <select class="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-slate-100 shadow-sm outline-none backdrop-blur transition focus:border-white/50 focus:ring-2 focus:ring-white/20" id="region" formControlName="region" required>
           <option value="">Choisir une région</option>
           <option value="Dakar">Dakar</option>
           <option value="Diourbel">Diourbel</option>
@@ -71,14 +71,14 @@
           <option value="Ziguinchor">Ziguinchor</option>
         </select>
         @if (guideForm.get('region')?.touched && guideForm.get('region')?.invalid) {
-          <small class="block text-sm text-rose-700" id="region-error">Veuillez choisir une région.</small>
+          <small class="block text-sm text-rose-400" id="region-error">Veuillez choisir une région.</small>
         }
       </div>
 
       <div class="space-y-1.5">
-        <label class="block text-sm font-medium text-slate-700" for="langues">Langues parlées <span class="text-rose-600" aria-hidden="true">*</span></label>
+        <label class="block text-sm font-medium text-slate-300" for="langues">Langues parlées <span class="text-rose-400" aria-hidden="true">*</span></label>
         <input
-          class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20"
+          class="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-slate-100 shadow-sm outline-none backdrop-blur transition placeholder:text-slate-500 focus:border-white/50 focus:ring-2 focus:ring-white/20"
           id="langues"
           type="text"
           formControlName="langues"
@@ -88,29 +88,29 @@
         />
         <small class="block text-xs text-slate-500" id="langues-help">Séparez les langues par des virgules.</small>
         @if (guideForm.get('langues')?.touched && guideForm.get('langues')?.invalid) {
-          <small class="block text-sm text-rose-700" id="langues-error">Indiquez au moins une langue.</small>
+          <small class="block text-sm text-rose-400" id="langues-error">Indiquez au moins une langue.</small>
         }
       </div>
 
       <div class="space-y-1.5 sm:col-span-2">
-        <label class="block text-sm font-medium text-slate-700" for="specialites">Spécialités <span class="text-rose-600" aria-hidden="true">*</span></label>
-        <textarea class="w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20" id="specialites" formControlName="specialites" rows="3" required></textarea>
+        <label class="block text-sm font-medium text-slate-300" for="specialites">Spécialités <span class="text-rose-400" aria-hidden="true">*</span></label>
+        <textarea class="w-full resize-y rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-slate-100 shadow-sm outline-none backdrop-blur transition placeholder:text-slate-500 focus:border-white/50 focus:ring-2 focus:ring-white/20" id="specialites" formControlName="specialites" rows="3" required></textarea>
         @if (guideForm.get('specialites')?.touched && guideForm.get('specialites')?.invalid) {
-          <small class="block text-sm text-rose-700" id="specialites-error">La spécialité est obligatoire (au moins 3 caractères).</small>
+          <small class="block text-sm text-rose-400" id="specialites-error">La spécialité est obligatoire (au moins 3 caractères).</small>
         }
       </div>
 
       <div class="space-y-1.5">
-        <label class="block text-sm font-medium text-slate-700" for="note">Note (de 0 à 5) <span class="text-rose-600" aria-hidden="true">*</span></label>
-        <input class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20" id="note" type="number" formControlName="note" min="0" max="5" step="0.1" required />
+        <label class="block text-sm font-medium text-slate-300" for="note">Note (de 0 à 5) <span class="text-rose-400" aria-hidden="true">*</span></label>
+        <input class="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-slate-100 shadow-sm outline-none backdrop-blur transition placeholder:text-slate-500 focus:border-white/50 focus:ring-2 focus:ring-white/20" id="note" type="number" formControlName="note" min="0" max="5" step="0.1" required />
         @if (guideForm.get('note')?.touched && guideForm.get('note')?.invalid) {
-          <small class="block text-sm text-rose-700" id="note-error">La note doit être comprise entre 0 et 5.</small>
+          <small class="block text-sm text-rose-400" id="note-error">La note doit être comprise entre 0 et 5.</small>
         }
       </div>
 
       <div class="space-y-1.5">
-        <label class="block text-sm font-medium text-slate-700" for="statut">Statut <span class="text-rose-600" aria-hidden="true">*</span></label>
-        <select class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20" id="statut" formControlName="statut" required>
+        <label class="block text-sm font-medium text-slate-300" for="statut">Statut <span class="text-rose-400" aria-hidden="true">*</span></label>
+        <select class="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-slate-100 shadow-sm outline-none backdrop-blur transition focus:border-white/50 focus:ring-2 focus:ring-white/20" id="statut" formControlName="statut" required>
           <option value="actif">Actif</option>
           <option value="inactif">Inactif</option>
         </select>
@@ -119,9 +119,9 @@
 
     <p class="mt-6 text-sm text-slate-500">Les champs marqués d’un * sont obligatoires.</p>
 
-    <div class="mt-8 flex flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:justify-end">
-      <button type="button" class="rounded-lg border border-slate-300 px-5 py-2.5 font-medium text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2" (click)="cancel()">Annuler</button>
-      <button type="submit" [disabled]="isEditMode && !isGuideLoaded" class="rounded-lg bg-teal-700 px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+    <div class="mt-8 flex flex-col-reverse gap-3 border-t border-white/10 pt-6 sm:flex-row sm:justify-end">
+      <button type="button" class="rounded-xl border border-white/15 px-5 py-2.5 font-medium text-slate-300 transition hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/60 focus:ring-offset-2 focus:ring-offset-[#04070d]" (click)="cancel()">Annuler</button>
+      <button type="submit" [disabled]="isEditMode && !isGuideLoaded" class="rounded-xl bg-white px-5 py-2.5 font-semibold text-black transition hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#04070d] disabled:cursor-not-allowed disabled:opacity-50">
         {{ isEditMode ? 'Enregistrer les modifications' : 'Ajouter le guide' }}
       </button>
     </div>

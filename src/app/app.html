@@ -1,26 +1,27 @@
-<header class="bg-teal-800 text-white shadow">
+<header class="sticky top-0 z-40 border-b border-white/10 bg-black/60 backdrop-blur-md">
   <nav aria-label="Navigation principale"
-       class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+       class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
     <a routerLink="/guides"
-       class="rounded text-lg font-bold focus:outline-none focus:ring-2 focus:ring-white">
+       class="flex items-center gap-2 rounded text-lg font-bold text-white focus:outline-none focus:ring-2 focus:ring-white">
+      <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-sm font-black text-black" aria-hidden="true">G</span>
       Guides du Sénégal
     </a>
     <ul class="flex gap-2">
       <li>
         <a routerLink="/guides"
-           routerLinkActive="bg-teal-950"
+           routerLinkActive="bg-white/10 text-white"
            ariaCurrentWhenActive="page"
            [routerLinkActiveOptions]="{ exact: true }"
-           class="rounded-lg px-4 py-2 font-semibold hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-white">
+           class="rounded-lg px-4 py-2 font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-white">
           Répertoire
         </a>
       </li>
       <li>
         <a routerLink="/guides/new"
-           routerLinkActive="bg-teal-950"
+           routerLinkActive="bg-white/10 text-white"
            ariaCurrentWhenActive="page"
            [routerLinkActiveOptions]="{ exact: true }"
-           class="rounded-lg px-4 py-2 font-semibold hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-white">
+           class="rounded-lg px-4 py-2 font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-white">
           Ajouter un guide
         </a>
       </li>
