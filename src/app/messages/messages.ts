@@ -11,9 +11,11 @@ import { MessageService } from './message.service';
       @for (message of messageService.messages(); track message.id) {
         <div
           [attr.role]="message.type === 'error' ? 'alert' : 'status'"
-          class="flex items-start justify-between gap-3 rounded-lg px-4 py-3 text-white shadow-lg"
-          [class.bg-teal-700]="message.type === 'success'"
-          [class.bg-red-700]="message.type === 'error'"
+          class="flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-white shadow-xl backdrop-blur-md"
+          [class.border-white/25]="message.type === 'success'"
+          [class.bg-[#1c1c22]/95]="message.type === 'success'"
+          [class.border-red-400/40]="message.type === 'error'"
+          [class.bg-red-600/90]="message.type === 'error'"
         >
           <p>{{ message.text }}</p>
           <button
