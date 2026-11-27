@@ -7,6 +7,7 @@ export class GuideTouristiqueService {
   private guides: GuideTouristique[] = [
     {
       id: 1,
+      photo: 'awa.jpg',
       prenom: 'Awa',
       nom: 'Diop',
       email: 'awa.diop@example.com',
@@ -19,6 +20,7 @@ export class GuideTouristiqueService {
     },
     {
       id: 2,
+      photo: 'moussa.jpg',
       prenom: 'Moussa',
       nom: 'Sarr',
       email: 'moussa.sarr@example.com',
@@ -31,6 +33,7 @@ export class GuideTouristiqueService {
     },
     {
       id: 3,
+      photo: 'fatou.jpg',
       prenom: 'Fatou',
       nom: 'Ndiaye',
       email: 'fatou.ndiaye@example.com',
@@ -44,6 +47,7 @@ export class GuideTouristiqueService {
     {
       id: 4,
       prenom: 'Ibrahima',
+      photo: 'ibrahima.jpg',
       nom: 'Ba',
       email: 'ibrahima.ba@example.com',
       telephone: '770000004',
@@ -56,6 +60,7 @@ export class GuideTouristiqueService {
     {
       id: 5,
       prenom: 'Mariama',
+      photo: 'mariama.jpg',
       nom: 'Fall',
       email: 'mariama.fall@example.com',
       telephone: '770000005',
@@ -67,6 +72,7 @@ export class GuideTouristiqueService {
     },
     {
       id: 6,
+      photo: 'assane.jpg',
       prenom: 'Ousmane',
       nom: 'Kane',
       email: 'ousmane.kane@example.com',

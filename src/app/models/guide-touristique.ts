@@ -1,5 +1,6 @@
 export interface GuideTouristique {
   id: number;
+  photo?: string;
   prenom: string;
   nom: string;
   email: string;
