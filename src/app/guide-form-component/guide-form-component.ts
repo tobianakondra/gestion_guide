@@ -1,4 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { MessageService } from '../messages/message.service';
 import {
   FormControl,
   FormGroup,
@@ -19,6 +20,7 @@ export class GuideFormComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private guideService = inject(GuideTouristiqueService);
+  private messages = inject(MessageService);
 
   isEditMode = false;
   successMessage = '';
@@ -83,7 +85,7 @@ export class GuideFormComponent implements OnInit {
     });
   }
 
-  onSubmit(): void {
+   onSubmit(): void {
     this.successMessage = '';
     this.errorMessage = '';
 
@@ -100,10 +102,10 @@ export class GuideFormComponent implements OnInit {
 
       this.guideService.update(this.guideId, this.createGuide(this.guideId)).subscribe((guide) => {
         if (!guide) {
-          this.errorMessage = 'La mise à jour du guide a échoué.';
+          this.messages.error('La mise à jour du guide a échoué.');
           return;
         }
-        this.successMessage = 'Les modifications ont été enregistrées.';
+        this.messages.success('Les modifications ont été enregistrées.');
       });
       return;
     }
@@ -111,7 +113,7 @@ export class GuideFormComponent implements OnInit {
     this.guideService.getAll().subscribe((guides) => {
       const nextId = Math.max(0, ...guides.map((guide) => guide.id)) + 1;
       this.guideService.add(this.createGuide(nextId)).subscribe(() => {
-        this.successMessage = 'Le guide a été ajouté avec succès.';
+        this.messages.success('Le guide a été ajouté avec succès.');
         this.guideForm.reset({ statut: 'actif' });
       });
     });
